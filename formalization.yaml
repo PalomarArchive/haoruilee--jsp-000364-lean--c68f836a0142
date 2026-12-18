@@ -1,0 +1,58 @@
+version: v0.4
+project:
+  name: 'JSP-000364: Close Divisor Pairs and Hall–Tenenbaum Disproof of Erdős #449'
+  description: 'Unconditional Lean 4 formalization of the negative resolution of Erdős Problem #449 (JSP-000364,
+    Hall–Tenenbaum [HaTe88] and Ford): for every K ∈ ℝ, the set of positive integers n with r(n) > K τ(n)
+    has strictly positive lower asymptotic density (and contains a subset of strictly positive natural
+    density), refuting r(n) < ε τ(n) for almost all n.'
+  authors:
+  - haoruilee
+  responsible_maintainers:
+  - haoruilee
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N37
+  - 11B05
+  - 68V20
+sources:
+- title: Divisors
+  authors:
+  - Richard R. Hall
+  - Gérald Tenenbaum
+  type: book
+  location: https://doi.org/10.1017/cbo9780511566004
+  relationship: formalizes
+  note: Cambridge Tracts in Mathematics 90 (1988), Section 4.6.
+- title: 'Erdős Problem #449'
+  type: other
+  location: https://www.erdosproblems.com/449
+  relationship: background
+  note: Problem statement and Kevin Ford's dyadic Cauchy-Schwarz commentary.
+status:
+  scope: Complete unconditional proof of both the negative resolution of Erdős's almost-all question and
+    the arbitrary-multiplier positive-density strengthening.
+  proof_commit: c3394198e3e713d26414ed6ffff0c052b638210e
+  toolchain: leanprover/lean4:v4.36.0
+  target_theorems:
+  - Erdos449.erdos_449
+  - Erdos449.erdos_449.variants.positive_density
+  - JSP000364.exists_hasPosDensity_subset_closeDivisorPairCount_gt
+  - JSP000364.erdos_449_symmetric
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: AI coding agents under human direction and independent verification
+    prompting_notes: Directed, reviewed, and verified by @haoruilee; all target theorems are kernel-checked
+      with zero sorry, zero custom axioms, and zero native_decide.
+review:
+  status: Pre-submission mechanical verification completed (lean-verify audit.py, --trust=0, standard
+    axioms only); independent maintainer review pending.
