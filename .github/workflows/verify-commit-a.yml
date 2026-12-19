@@ -1,0 +1,49 @@
+name: Verify Proof Commit A (c3394198e3e7)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify-commit-a:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout immutable Proof Commit A (c3394198e3e713d26414ed6ffff0c052b638210e)
+        uses: actions/checkout@v4
+        with:
+          ref: c3394198e3e713d26414ed6ffff0c052b638210e
+
+      - name: Verify exact Commit A SHA
+        run: |
+          test "$(git rev-parse HEAD)" = "c3394198e3e713d26414ed6ffff0c052b638210e"
+          git status --short
+
+      - name: Install elan and pinned Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" show
+
+      - name: Hydrate Mathlib cache and build clean from source
+        run: |
+          lake exe cache get
+          lake build JSP000364
+
+      - name: Run --trust=0, per-leaf-module leanchecker, and axiom audit on Commit A
+        run: |
+          lake env lean --trust=0 -DwarningAsError=true JSP000364/Defs.lean
+          lake env lean --trust=0 -DwarningAsError=true JSP000364/ShortIntervalPrimes.lean
+          lake env lean --trust=0 -DwarningAsError=true JSP000364/CoprimeMultiplesDensity.lean
+          lake env lean --trust=0 -DwarningAsError=true JSP000364/Main.lean
+          lake env lean --trust=0 -DwarningAsError=true JSP000364.lean
+          lake env leanchecker JSP000364.Defs
+          lake env leanchecker JSP000364.ShortIntervalPrimes
+          lake env leanchecker JSP000364.CoprimeMultiplesDensity
+          lake env leanchecker JSP000364.Main
+          lake env lean --stdin <<'EOF'
+          import JSP000364
+          #print axioms JSP000364.exists_hasPosDensity_subset_closeDivisorPairCount_gt
+          #print axioms JSP000364.erdos_449_symmetric
+          EOF
