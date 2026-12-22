@@ -13,7 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import JSP000364
+module
+
+public import JSP000364
 
 /-!
 # Independent Semantic Bridge for JSP-000364 (Erdős Problem #449)
@@ -28,6 +30,8 @@ Verifies without modifying any file of proof commit `c3394198e3e713d26414ed6ffff
    `Finset.Icc 1 N` natural-density and divisibility-relation formulations, with zero dependence on
    custom density definitions.
 -/
+
+@[expose] public section
 
 namespace JSP000364Audit
 
