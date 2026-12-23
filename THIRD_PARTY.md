@@ -45,3 +45,7 @@ for every real constant $K$).
   unboundedness of $r(n) / \tau(n)$.
 - **Paul Erdős and Ronald L. Graham**, *Old and new problems and results in combinatorial number
   theory*, Monographies de L'Enseignement Mathématique, Vol. 28 (1980), p. 89 (`[ErGr80]`).
+
+## Vendored Minimal Dependency Slice (`palomar-v4.36.0`)
+
+To avoid pulling the full `FormalPapers` / `TauCeti` / `cslib` monorepo graph, this `palomar-v4.36.0` branch depends directly on `leanprover-community/mathlib4` (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, `v4.36.0`, Apache-2.0) and vendors the exact minimal transitive slice of **306** `.lean` files from **`TauCetiProject/TauCeti`** at commit `d91980bdc255e6e50506be147ad9bcb88eb9fcc0` (Apache-2.0; full license text copied to `licenses/TauCeti-Apache-2.0.txt`). Zero `FormalPapers`, `cslib`, or `cslib-frontier` sources are imported or depended upon.
